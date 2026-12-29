@@ -2,6 +2,8 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lv2: <http://lv2plug.in/ns/lv2core#> .
 @prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix s24: <https://islaelectronics.com/ns/s2400#> .
 <urn:asier:lv2:tt200-flux> a lv2:Plugin, lv2:FilterPlugin ;
 doap:name "TT-200-Flux" ; doap:license "GPL-2.0-only" ; doap:maintainer [ foaf:name "TTLab" ] ; mod:brand "TTLab" ; mod:label "TT-200-Flux" ; lv2:minorVersion 0 ; lv2:microVersion 1 ;
 lv2:port
@@ -9,15 +11,15 @@ lv2:port
 [ a lv2:InputPort, lv2:AudioPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ],
 [ a lv2:OutputPort, lv2:AudioPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ],
 [ a lv2:OutputPort, lv2:AudioPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 4 ; lv2:symbol "magnitude" ; lv2:name "Magnitude" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 1.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 5 ; lv2:symbol "input_gain" ; lv2:name "Input Gain" ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 6 ; lv2:symbol "eq_enable" ; lv2:name "EQ Enable" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 1 ; lv2:portProperty lv2:integer, lv2:toggled ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 7 ; lv2:symbol "cut_hp" ; lv2:name "Cut HP" ; lv2:minimum 20.0 ; lv2:maximum 2000.0 ; lv2:default 30.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 8 ; lv2:symbol "cut_hp_hard" ; lv2:name "Cut HP Hard" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 9 ; lv2:symbol "cut_lp" ; lv2:name "Cut LP" ; lv2:minimum 2000.0 ; lv2:maximum 20000.0 ; lv2:default 18000.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 10 ; lv2:symbol "cut_lp_hard" ; lv2:name "Cut LP Hard" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 11 ; lv2:symbol "tone" ; lv2:name "Tone" ; lv2:minimum -1.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 12 ; lv2:symbol "tone_mode" ; lv2:name "Tone Mode" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 13 ; lv2:symbol "output_gain" ; lv2:name "Output Gain" ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 14 ; lv2:symbol "width" ; lv2:name "Width" ; lv2:minimum 0.0 ; lv2:maximum 2.0 ; lv2:default 1.0 ] .
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 4 ; lv2:symbol "magnitude" ; lv2:name "Magnitude" ; lv2:shortName "Magn" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 1.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 5 ; lv2:symbol "input_gain" ; lv2:name "Input Gain" ; lv2:shortName "Input" ; units:unit units:db ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 6 ; lv2:symbol "eq_enable" ; lv2:name "EQ Enable" ; lv2:shortName "EQOn" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 1 ; lv2:portProperty lv2:integer, lv2:toggled ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 7 ; lv2:symbol "cut_hp" ; lv2:name "Cut HP" ; lv2:shortName "HPFreq" ; units:unit units:hz ; s24:graphic s24:highPass ; s24:role s24:cutoff ; lv2:minimum 20.0 ; lv2:maximum 2000.0 ; lv2:default 30.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 8 ; lv2:symbol "cut_hp_hard" ; lv2:name "Cut HP Hard" ; lv2:shortName "HPHard" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 9 ; lv2:symbol "cut_lp" ; lv2:name "Cut LP" ; lv2:shortName "LPFreq" ; units:unit units:hz ; s24:graphic s24:lowPass ; s24:role s24:cutoff ; lv2:minimum 2000.0 ; lv2:maximum 20000.0 ; lv2:default 18000.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 10 ; lv2:symbol "cut_lp_hard" ; lv2:name "Cut LP Hard" ; lv2:shortName "LPHard" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 11 ; lv2:symbol "tone" ; lv2:name "Tone" ; lv2:shortName "Tone" ; lv2:minimum -1.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 12 ; lv2:symbol "tone_mode" ; lv2:name "Tone Mode" ; lv2:shortName "ToneMd" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 13 ; lv2:symbol "output_gain" ; lv2:name "Output Gain" ; lv2:shortName "Output" ; units:unit units:db ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 14 ; lv2:symbol "width" ; lv2:name "Width" ; lv2:shortName "Width" ; s24:graphic s24:width ; s24:role s24:width ; lv2:minimum 0.0 ; lv2:maximum 2.0 ; lv2:default 1.0 ] .
 
