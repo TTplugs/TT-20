@@ -1,0 +1,49 @@
+wobble20final
+S24 START
+BEGIN TT-20-Wobble
+RUN TT-20-Wobble 48000 0 0 0.1799984 0.1799984 6016
+RUN TT-20-Wobble 44100 0 0 0.1799984 0.1799984 4672
+DRY 48000 v0 case0 pos24 mono=0.124757 sine=0.0743643
+DRY 48000 v0 case1 pos24 mono=0.124879 sine=0.143156
+DRY 48000 v0 case2 pos24 mono=0.125 sine=0.211585
+DRY 48000 v0 case3 pos0 mono=0.124757 sine=0.117788
+MOD 48000 v0 test0 corr=1.00000 cents=1701.72 gain=0.955
+MOD 48000 v0 test1 corr=0.12332 cents=1978.79 gain=0.951
+MOD 48000 v0 test2 corr=1.00000 cents=0.00 gain=0.429
+DRY 44100 v0 case0 pos24 mono=0.124736 sine=0.0670238
+DRY 44100 v0 case1 pos24 mono=0.124868 sine=0.138459
+DRY 44100 v0 case2 pos24 mono=0.125 sine=0.20956
+DRY 44100 v0 case3 pos0 mono=0.124736 sine=0.115199
+MOD 44100 v0 test0 corr=1.00000 cents=2093.46 gain=0.963
+MOD 44100 v0 test1 corr=0.11523 cents=2161.01 gain=0.960
+MOD 44100 v0 test2 corr=1.00000 cents=0.00 gain=0.261
+MOD 48000 v2 test2 corr=1.00000 cents=0.00 gain=-0.477
+MOD 44100 v2 test2 corr=1.00000 cents=0.00 gain=-0.738
+DRY 48000 v1 case0 pos0 mono=0 sine=0
+DRY 48000 v1 case1 pos0 mono=0 sine=0
+DRY 48000 v1 case2 pos0 mono=0 sine=0
+DRY 48000 v1 case3 pos0 mono=0 sine=0
+MOD 48000 v1 test0 corr=1.00000 cents=48.40 gain=-0.003
+MOD 48000 v1 test1 corr=0.99264 cents=48.40 gain=-0.003
+MOD 48000 v1 test2 corr=1.00000 cents=0.00 gain=-0.253
+DRY 44100 v1 case0 pos0 mono=0 sine=0
+DRY 44100 v1 case1 pos0 mono=0 sine=0
+DRY 44100 v1 case2 pos0 mono=0 sine=0
+DRY 44100 v1 case3 pos0 mono=0 sine=0
+MOD 44100 v1 test0 corr=1.00000 cents=55.06 gain=-0.003
+MOD 44100 v1 test1 corr=0.99391 cents=55.06 gain=-0.003
+MOD 44100 v1 test2 corr=1.00000 cents=0.00 gain=-0.429
+S24 DONE 1 0
+
+wobble20mem
+S24 START
+BEGIN TT-20-Wobble
+MEMTEST rate=1000.000 size=32 aligned=64
+MEMTEST rate=40666.000 size=256 aligned=64
+MEMTEST rate=40666.668 size=256 aligned=64
+MEMTEST rate=40667.000 size=512 aligned=64
+MEMTEST rate=44100.000 size=512 aligned=64
+MEMTEST rate=48000.000 size=512 aligned=64
+MEMTEST rate=384000.000 size=4096 aligned=64
+MEMTEST TT-20-Wobble 2
+S24 DONE 1 0

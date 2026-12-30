@@ -1,0 +1,39 @@
+space20final
+S24 START
+BEGIN TT-20-Space
+RUN TT-20-Space 48000 0 0 0.1799984 0.1799984 6016
+RUN TT-20-Space 44100 0 0 0.1799984 0.1799984 4672
+TAIL 48000 v0 decay1 flux0 t60=0.413 low=0.416 high=0.412 crest=17.36 end=-129.8
+TAIL 48000 v0 decay2 flux0 t60=0.520 low=0.524 high=0.519 crest=16.79 end=-103.1
+TAIL 48000 v0 decay8 flux0 t60=0.524 low=0.528 high=0.522 crest=16.78 end=-102.4
+PRE v0 zero231 full8422 delta8191
+TAIL 48000 v2 decay2 flux0 t60=1.998 low=1.998 high=1.998 crest=15.04 end=-31.1
+PRE v1 zero228 full9828 delta9600
+TAIL 48000 v1 decay1 flux0 t60=0.992 low=0.980 high=0.993 crest=16.65 end=-57.0
+TAIL 48000 v1 decay2 flux0 t60=1.978 low=1.941 high=1.982 crest=14.73 end=-31.3
+TAIL 48000 v1 decay8 flux0 t60=7.809 low=7.381 high=7.851 crest=12.90 end=-65.6
+TAIL 48000 v1 decay1 flux1 t60=0.998 low=1.001 high=0.998 crest=15.48 end=-57.2
+TAIL 48000 v1 decay2 flux1 t60=1.996 low=2.001 high=1.996 crest=13.75 end=-31.6
+TAIL 48000 v1 decay8 flux1 t60=7.966 low=7.975 high=7.966 crest=12.52 end=-65.5
+STEREO 48000 isolated short OK
+TAIL 44100 v1 decay1 flux0 t60=0.992 low=0.976 high=0.993 crest=15.56 end=-56.8
+TAIL 44100 v1 decay2 flux0 t60=1.974 low=1.925 high=1.978 crest=13.85 end=-31.1
+TAIL 44100 v1 decay8 flux0 t60=7.648 low=7.117 high=7.697 crest=12.18 end=-65.5
+TAIL 44100 v1 decay1 flux1 t60=0.996 low=0.999 high=0.996 crest=14.36 end=-56.7
+TAIL 44100 v1 decay2 flux1 t60=1.986 low=1.994 high=1.985 crest=12.98 end=-31.1
+TAIL 44100 v1 decay8 flux1 t60=7.812 low=7.910 high=7.805 crest=11.74 end=-65.6
+STEREO 44100 isolated short OK
+S24 DONE 1 0
+
+space20mem
+S24 START
+BEGIN TT-20-Space
+MEMTEST rate=1000.000 pd=128 comb=16 aligned=64
+MEMTEST rate=81899.000 pd=8192 comb=512 aligned=64
+MEMTEST rate=81900.000 pd=8192 comb=512 aligned=64
+MEMTEST rate=81901.000 pd=16384 comb=512 aligned=64
+MEMTEST rate=48000.000 pd=8192 comb=256 aligned=64
+MEMTEST rate=96000.000 pd=16384 comb=512 aligned=64
+MEMTEST rate=384000.000 pd=65536 comb=2048 aligned=64
+MEMTEST TT-20-Space 2
+S24 DONE 1 0

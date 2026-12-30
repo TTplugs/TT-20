@@ -1,0 +1,22 @@
+magnetic20final
+S24 START
+BEGIN TT-20-Magnetic
+RUN TT-20-Magnetic 48000 0 0 0.1799984 0.1799984 5824
+RUN TT-20-Magnetic 44100 0 0 0.1799984 0.1799984 4672
+ZERO 48000 v0 peakError=0.18879850
+DROPS 48000 v0 stereo0 level1.0 count4 dt=0.509..0.543 min=0.0503 corr=1.00000 diff=0.00000
+DROPS 48000 v0 stereo1 level1.0 count4 dt=0.546..0.578 min=0.0503 corr=-0.03145 diff=0.16435
+ZERO 48000 v1 peakError=0.00000000
+DROPS 48000 v1 stereo0 level0.5 count4 dt=0.751..1.397 min=0.5324 corr=1.00000 diff=0.00000
+DROPS 48000 v1 stereo0 level1.0 count7 dt=0.318..0.741 min=0.0674 corr=1.00000 diff=0.00000
+DROPS 48000 v1 stereo1 level1.0 count7 dt=0.318..0.741 min=0.0000 corr=0.98243 diff=0.02856
+CONTACT 48000 treble and return OK
+ZERO 44100 v1 peakError=0.00000000
+CONTACT 44100 treble and return OK
+S24 DONE 1 0
+
+magnetic20mem
+S24 START
+BEGIN TT-20-Magnetic
+MEMTEST TT-20-Magnetic 1
+S24 DONE 1 0

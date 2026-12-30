@@ -1,0 +1,40 @@
+digital20final
+S24 START
+BEGIN TT-20-Digital
+RUN TT-20-Digital 48000 0 0 0.1799984 0.1799984 6208
+RUN TT-20-Digital 44100 0 0 0.1799984 0.1799984 4672
+RAMP 48000 v0 bits1 codes3 weak=0.00000000
+RAMP 48000 v0 bits2 codes5 weak=0.00000000
+RAMP 48000 v0 bits3 codes9 weak=0.00000000
+DITHER 48000 v0 residual=-19.684 dBc
+RAMP 44100 v0 bits1 codes3 weak=0.00000000
+RAMP 44100 v0 bits2 codes5 weak=0.00000000
+RAMP 44100 v0 bits3 codes9 weak=0.00000000
+DITHER 44100 v0 residual=-19.679 dBc
+DITHER 48000 v2 residual=-14.853 dBc
+DITHER 44100 v2 residual=-15.150 dBc
+RAMP 48000 v1 bits1 codes2 weak=0.00010120
+RAMP 48000 v1 bits2 codes4 weak=0.00010120
+RAMP 48000 v1 bits3 codes8 weak=0.00010120
+DITHER 48000 v1 residual=-19.905 dBc
+FILTER 48000 cut=-21.174 smooth=-11.991 dB
+CLOCK 48000 captures=400
+RAMP 44100 v1 bits1 codes2 weak=0.00010133
+RAMP 44100 v1 bits2 codes4 weak=0.00010133
+RAMP 44100 v1 bits3 codes8 weak=0.00010133
+DITHER 44100 v1 residual=-19.886 dBc
+FILTER 44100 cut=-21.956 smooth=-11.307 dB
+CLOCK 44100 captures=400
+RAMP 44100 v1 bits1 codes2 weak=0.00010133
+RAMP 44100 v1 bits2 codes4 weak=0.00010133
+RAMP 44100 v1 bits3 codes8 weak=0.00010133
+DITHER 44100 v1 residual=-19.886 dBc
+FILTER 44100 cut=-21.956 smooth=-11.307 dB
+CLOCK 44100 captures=400
+S24 DONE 1 0
+
+digital20mem
+S24 START
+BEGIN TT-20-Digital
+MEMTEST TT-20-Digital 1
+S24 DONE 1 0

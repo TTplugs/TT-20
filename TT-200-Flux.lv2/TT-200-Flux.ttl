@@ -1,3 +1,5 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lv2: <http://lv2plug.in/ns/lv2core#> .
@@ -11,7 +13,7 @@ lv2:port
 [ a lv2:InputPort, lv2:AudioPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ],
 [ a lv2:OutputPort, lv2:AudioPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ],
 [ a lv2:OutputPort, lv2:AudioPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 4 ; lv2:symbol "magnitude" ; lv2:name "Magnitude" ; lv2:shortName "Magn" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 1.0 ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 4 ; lv2:symbol "magnitude" ; lv2:name "Magnitude" ; lv2:shortName "Master" ; rdfs:comment "Local master for gain, EQ, tone and width. Zero passes the input unchanged." ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 1.0 ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 5 ; lv2:symbol "input_gain" ; lv2:name "Input Gain" ; lv2:shortName "Input" ; units:unit units:db ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 6 ; lv2:symbol "eq_enable" ; lv2:name "EQ Enable" ; lv2:shortName "EQOn" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 1 ; lv2:portProperty lv2:integer, lv2:toggled ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 7 ; lv2:symbol "cut_hp" ; lv2:name "Cut HP" ; lv2:shortName "HPFreq" ; units:unit units:hz ; s24:graphic s24:highPass ; s24:role s24:cutoff ; lv2:minimum 20.0 ; lv2:maximum 2000.0 ; lv2:default 30.0 ],
@@ -21,5 +23,5 @@ lv2:port
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 11 ; lv2:symbol "tone" ; lv2:name "Tone" ; lv2:shortName "Tone" ; lv2:minimum -1.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 12 ; lv2:symbol "tone_mode" ; lv2:name "Tone Mode" ; lv2:shortName "ToneMd" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 13 ; lv2:symbol "output_gain" ; lv2:name "Output Gain" ; lv2:shortName "Output" ; units:unit units:db ; lv2:minimum -18.0 ; lv2:maximum 18.0 ; lv2:default 0.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 14 ; lv2:symbol "width" ; lv2:name "Width" ; lv2:shortName "Width" ; s24:graphic s24:width ; s24:role s24:width ; lv2:minimum 0.0 ; lv2:maximum 2.0 ; lv2:default 1.0 ] .
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 14 ; lv2:symbol "width" ; lv2:name "Width" ; lv2:shortName "Width" ; lv2:scalePoint [ rdfs:label "Mono" ; rdf:value 0 ], [ rdfs:label "Stereo" ; rdf:value 1 ], [ rdfs:label "Side" ; rdf:value 2 ] ; rdfs:comment "At full Master, 2 removes the centre and cancels in mono." ; s24:graphic s24:width ; s24:role s24:width ; lv2:minimum 0.0 ; lv2:maximum 2.0 ; lv2:default 1.0 ] .
 

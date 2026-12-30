@@ -24,6 +24,6 @@ lv2:port
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 6 ; lv2:symbol "tone" ; lv2:name "Tone" ; lv2:shortName "Tone" ; lv2:minimum -1.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 7 ; lv2:symbol "follow" ; lv2:name "Follow" ; lv2:shortName "Follow" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 8 ; lv2:symbol "duck" ; lv2:name "Duck" ; lv2:shortName "Duck" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ],
-[ a lv2:InputPort, lv2:ControlPort ; lv2:index 9 ; lv2:symbol "post_routing" ; lv2:name "Post Routing" ; lv2:shortName "Post" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
+[ a lv2:InputPort, lv2:ControlPort ; lv2:index 9 ; lv2:symbol "post_routing" ; lv2:name "Post Routing" ; lv2:shortName "Resvd" ; rdfs:comment "Reserved for session compatibility. Place Noise before or after other effects in the host." ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0 ; lv2:portProperty lv2:integer, lv2:toggled ],
 [ a lv2:InputPort, lv2:ControlPort ; lv2:index 10 ; lv2:symbol "flux" ; lv2:name "Flux" ; lv2:shortName "Flux" ; lv2:minimum 0.0 ; lv2:maximum 1.0 ; lv2:default 0.0 ] .
 
