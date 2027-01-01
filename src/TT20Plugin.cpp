@@ -775,43 +775,43 @@ static void run(LV2_Handle instance, uint32_t nframes) {
   if (!p || !p->out_l || !p->out_r) return;
   const float sr = sample_rate(p);
   const float step = 1.0f - expf(-1.0f / (sr * 0.012f));
-  for (uint32_t i = 0; i < nframes; ++i) {
-    for (uint32_t k = 0; k < PARAM_COUNT; ++k) {
-      float target = p->controls[k] ? *p->controls[k] : kDef[k];
-      target = clampf(target, kMin[k], kMax[k]);
+  // LV2 controls are scalar per block. Keep smoothing sample-accurate until
+  // the original recurrence reaches a fixed point. No epsilon or snapping.
+  unsigned moving[PARAM_COUNT], active=0;
+  float block_target[PARAM_COUNT];
+  for (unsigned j=0; j<PARAM_COUNT; ++j) {
+    const float raw = clampf(p->controls[j]?*p->controls[j]:kDef[j], kMin[j], kMax[j]);
+    block_target[j]=kInt[j]?float(nearest_int(raw)):quantize_2(raw);
+  }
+  auto advance_control = [&](unsigned k) {
+    const float target=block_target[k];
 #if TT20_PLUGIN == P_FLUX
-      target=kInt[k] ? float(nearest_int(target)) : quantize_2(target);
       // The first sample uses the saved controls. Subsequent switches and
       // master/width changes ramp for at most 12 ms and reach exact endpoints.
       if (!p->ready) p->smooth[k]=target;
 #else
-      if (kInt[k]) p->smooth[k] = clampf(static_cast<float>(nearest_int(target)), kMin[k], kMax[k]);
+      if (kInt[k]) p->smooth[k] = clampf(target, kMin[k], kMax[k]);
 #endif
       else {
 #if TT20_PLUGIN == P_WOBBLE
-        target = quantize_2(target);
         if ((k==3 || k==5) && target==0.f) p->smooth[k]=0.f;
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #elif TT20_PLUGIN == P_DISTORT
-        target = quantize_2(target);
         if ((k==1 || k==4) && target==0.f) p->smooth[k]=0.f;
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #elif TT20_PLUGIN == P_DIGITAL
-        target = quantize_2(target);
         if (((k==0 || k==6) && target==0.f) ||
             fabsf(target-p->smooth[k])<.005f) p->smooth[k]=target;
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #elif TT20_PLUGIN == P_SPACE
-        target = quantize_2(target);
         if(!p->initialized || (k==0 && target==0) || fabsf(target-p->smooth[k])<.005f)
           p->smooth[k]=target;
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #elif TT20_PLUGIN == P_MAGNETIC
-        target = quantize_2(target);
         if(k==0 || k==3) {
           const float delta=target-p->smooth[k];
           p->smooth[k]=fabsf(delta)<=p->slew ? target : p->smooth[k]+copysignf(p->slew,delta);
-          continue;
+          return;
         }
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #elif TT20_PLUGIN == P_FLUX
@@ -822,12 +822,21 @@ static void run(LV2_Handle instance, uint32_t nframes) {
           p->smooth[k]=(next==p->smooth[k] || fabsf(delta)<=.005f) ? target : next;
         } else p->smooth[k]=fabsf(delta)<=amount ? target : p->smooth[k]+copysignf(amount,delta);
 #else
-        target = quantize_2(target);
         // Explicit mute takes effect on the first frame, even after automation.
         if (k==1 && target==0.f) p->smooth[k]=0.f;
         p->smooth[k] = zap(clampf(p->smooth[k] + (target - p->smooth[k]) * step, kMin[k], kMax[k]));
 #endif
       }
+  };
+  for (uint32_t i = 0; i < nframes; ++i) {
+    if (!i) {
+      for (unsigned j=0; j<PARAM_COUNT; ++j) {
+        const float before=p->smooth[j];
+        advance_control(j);
+        if (p->smooth[j]!=before) moving[active++]=j;
+      }
+    } else {
+      for (unsigned j=0; j<active; ++j) advance_control(moving[j]);
     }
 #if TT20_PLUGIN == P_FLUX
     p->ready=true;

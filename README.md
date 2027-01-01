@@ -2,6 +2,14 @@
 
 Seven independent stereo effects. The Makefile selects each processor with `TT20_PLUGIN` and builds one folder per effect.
 
+## S2400 CPU1
+
+**[Download TT-20 for ARM64](https://github.com/TTplugs/TT-20/releases/download/s2400-cpu1/TT-20-S2400-CPU1-ARM64.zip)**
+
+Noise, Wobble, Distort, Digital, Space, Magnetic and Flux now read control targets once per block. Smoothing still runs sample by sample while values are moving.
+
+The ARM64 builds matched the previous release bit for bit in the audio tests at 44.1 and 48 kHz under QEMU. Actual CPU savings depend on the project and have not been measured on the S2400 DSP card.
+
 ## Changes in R1
 
 | Plugin and listening guide | Main change |
