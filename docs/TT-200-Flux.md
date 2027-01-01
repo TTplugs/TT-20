@@ -1,45 +1,45 @@
-# TT-200-Flux · R1 para S2400
+# TT-200-Flux · R1 for S2400
 
-Master controla la mezcla final. Width recorre desde mono hasta la diferencia entre canales, con estéreo normal en 1.
+Master controls the final blend. Width moves from mono through normal stereo at 1 to the channel difference at 2.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](TT-200-Flux-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](TT-200-Flux-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Coloca el plugin al final de la cadena. Pon Master a cero y mueve Width, Tone y los filtros. Comprueba el paso directo. Los cambios de Master se suavizan durante un máximo aproximado de 12 ms.
-2. Usa una mezcla estéreo con bombo y bajo centrados. Deja Input y Output a 0 dB, EQOn apagado y Master a 1. Compara Width a 0, 1 y 2. A 2 se oye solo la diferencia entre canales. Una entrada mono desaparece y la salida se cancela al sumarla a mono. Vuelve a 1 para escuchar el estéreo original.
-3. Deja Width a 2 y baja Master a 0,50. La amplitud del centro debe quedar a la mitad y la de los laterales debe mantenerse. Vuelve a Width 1.
-4. Activa EQOn y prueba HPHard con Tone a cero. Alterna ToneMd. El sonido debe permanecer igual. Sube Tone ligeramente para comparar el balance grave/agudo y el realce de medios.
-5. Con EQOn apagado y Width a 1, prueba Input a +9 dB, Output a −3 dB y Master a 0,50. Deja al menos 6 dB de margen. La ganancia resultante es +3 dB.
+1. Place the plugin last. Zero Master and vary Width, Tone and filters to check direct pass-through. Master changes take up to about 12 ms to settle.
+2. Use a stereo mix with centred kick and bass. Set Input and Output to 0 dB, EQOn off and Master to 1. Compare Width at 0, 1 and 2. At 2 only the channel difference remains. Mono input disappears and summing the output to mono cancels it. Return to 1 for original stereo.
+3. With Width at 2 lower Master to 0.50. Centre amplitude should halve while side amplitude stays constant. Return Width to 1.
+4. Enable EQOn and try HPHard at zero Tone. Switching ToneMd should sound identical. Raise Tone slightly to compare bass/treble balance and mid boost.
+5. With EQOn off and Width at 1, set Input to +9 dB, Output to −3 dB and Master to 0.50. Leave at least 6 dB headroom. Resulting gain is +3 dB.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | Master | Input | EQOn | HPFreq |
 | 2 | HPHard | LPFreq | LPHard | Tone |
 | 3 | ToneMd | Output | Width | |
 
-Master sustituye a Magn como nombre corto. Se mantienen el nombre largo Magnitude, el símbolo magnitude, el índice 4 y los demás puertos. Los metadatos de Width añaden las referencias Mono, Stereo y Side. El soporte de estas etiquetas en la pantalla queda pendiente de comprobar.
+Master replaces Magn as the short name. The long name Magnitude, symbol magnitude, index 4 and remaining ports are unchanged. Width metadata adds Mono, Stereo and Side. Display support needs checking.
 
-## Funcionamiento
+## Operation
 
-Master actúa únicamente en esta instancia. No modifica los otros seis módulos. Escala Input y Output en dB, mezcla la señal ecualizada con la de entrada y lleva la anchura desde 1 hacia la posición elegida. Con EQOn desactivado se excluyen los filtros y Tone. Los filtros siguen actualizándose durante la conmutación. Se ha separado la memoria del segundo paso alto de la del filtro de medios.
+Master affects this instance only. The other six modules are independent. It scales Input and Output in dB, blends EQ with input and moves width from 1 towards the selected value. Disabling EQOn excludes filters and Tone. Filters keep updating through switching. The second high-pass and mid filter now have separate state.
 
-R1 elimina la saturación suave que coloreaba la salida incluso en ajustes neutros. La salida activa se recorta a ±1 si se supera el margen. Revisa las ganancias de sesiones anteriores. Con Master a cero, los dos canales finitos pasan sin cambios.
+R1 removes soft saturation that coloured neutral settings. Active output clips at ±1. Recheck gain in older sessions. Zero Master passes both finite input channels unchanged.
 
-## Pruebas
+## Design and verification
 
-Dos compilaciones idénticas para ARM64. En QEMU se probaron 27 combinaciones por frecuencia a 44,1 y 48 kHz con EQOn apagado y ganancias a cero. Se usaron señales mono, laterales puras y estéreo, tres posiciones de Master y tres de Width. La tabla muestra factores de amplitud del centro y los laterales. El error máximo de muestra respecto a la matriz prevista fue inferior a 0,00000001.
+Two Linux ARM64 builds were identical. QEMU covered 27 combinations at each rate, 44.1 and 48 kHz, with EQOn off and zero gain. Mono, pure side and stereo signals used three Master and three Width positions. Entries show mid / side amplitude factors. Maximum sample error against the expected matrix was below 0.00000001.
 
 | Master | Width 0 | Width 1 | Width 2 |
 |---|---|---|---|
 | 0 | 1 / 1 | 1 / 1 | 1 / 1 |
-| 0,50 | 1 / 0,50 | 1 / 1 | 0,50 / 1 |
+| 0.50 | 1 / 0.50 | 1 / 1 | 0.50 / 1 |
 | 1 | 1 / 0 | 1 / 1 | 0 / 1 |
 
-La prueba adicional de paso directo con EQ activa, filtros pronunciados, ganancias a +18 dB y Width a 2 dio una diferencia máxima de cero con Master a cero. Se comprobó también el retorno a cero, la ganancia en dB, la separación de estados de ToneMd y HPHard y el comportamiento con las ocho combinaciones de modos y pendientes. Una copia instrumentada superó la prueba de fallo de reserva, reintento y liberación.
+With EQ on, steep filters, gains at +18 dB and Width 2, maximum pass-through error was zero at zero Master. Checks covered returning to zero, dB gain, independent ToneMd and HPHard states and all eight mode and slope combinations. An instrumented build passed allocation failure, retry and cleanup.
 
-En [el registro de medidas](TT-200-Flux-resultados.txt), v0 es el original y v1 R1. Falta escuchar la salida, verificar el panel y comprobar el consumo de CPU en la S2400.
+In the [measurement log](TT-200-Flux-resultados.txt) v0 is the original and v1 R1. Sound, panel layout and CPU use still need checking on the S2400.
 
-Código base [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
+Base revision [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
