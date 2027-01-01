@@ -1,44 +1,44 @@
-# TT-20-Wobble · R1 para S2400
+# TT-20-Wobble · R1 for S2400
 
-La modulación mantiene centrado el retardo al cambiar de profundidad. Depth o Mix a cero dejan pasar la señal seca.
+Depth changes keep the delay centred. Zero Depth or Mix passes the dry signal through.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](TT-20-Wobble-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](TT-20-Wobble-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Reproduce una nota sostenida o un acorde. Deja Depth a cero y mueve Mix entre 0, 0,50 y 1. Comprueba que se conserva el ataque. Repite con Mix a cero y mueve Depth.
-2. Prueba WowFl a 0,25, WowRt a 0,80 Hz, FlutRt a 10 Hz, Depth a 0,20, Mix a 1 y Flux a cero. Escucha el movimiento de afinación. Sube WowFl para dar más peso a la fluctuación rápida.
-3. Activa Stereo y escucha en estéreo y en mono. Sube Depth a 0,55 para comparar con la primera posición. Al moverlo, el centro del retardo se mantiene fijo.
-4. Prueba Mix a 0,50. La parte seca queda sin retrasar y al mezclarse con el efecto puede producir coloración de chorus. Usa Mix a 1 si quieres escuchar solo el transporte modulado. Al activar el efecto hay una transición de 12 ms una vez lleno el historial. El retorno a cero es inmediato y puede producir un salto si se hace de golpe. Para suavizarlo, baja Mix gradualmente.
+1. Hold a note or chord. With Depth at zero, try Mix at 0, 0.50 and 1. Check that the attack stays intact. Repeat with Mix at zero while varying Depth.
+2. Set WowFl to 0.25, WowRt to 0.80 Hz, FlutRt to 10 Hz, Depth to 0.20, Mix to 1 and Flux to zero. Listen for pitch movement. Raise WowFl to emphasise faster fluctuations.
+3. Enable Stereo and compare stereo and mono playback. Raise Depth to 0.55 and compare. The centre delay stays fixed.
+4. At Mix 0.50 the undelayed dry signal can add chorus colour. Mix 1 isolates the modulated transport. Engagement fades in over 12 ms once history fills. Zero takes effect immediately, so lower Mix gradually to avoid a jump.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | WowFl | WowRt | FlutRt | Depth |
 | 2 | Stereo | Mix | Flux | |
 
-Se conservan los siete controles y el gráfico de modulación asociado a WowRt y Depth. El panel se ha revisado en los metadatos. Falta comprobar la pantalla en la máquina.
+The seven controls and modulation graph linked to WowRt and Depth remain. Metadata was checked. The display needs hardware verification.
 
-## Modelo
+## Model
 
-El retardo central con el efecto activo es de 3 ms más tres muestras de margen para la interpolación. La excursión máxima de diseño es de 3 ms para wow y 0,30 ms para flutter. Son valores más moderados que los del original. Puede ser necesario reajustar Depth en sesiones guardadas. Se conserva el orden de los puertos y la URI.
+Active centre delay is 3 ms plus three samples for interpolation. Maximum excursions are 3 ms for wow and 0.30 ms for flutter. These are smaller than before. Saved sessions may need Depth adjustment. Port order and URI remain unchanged.
 
-Ambos canales comparten las velocidades de wow y flutter. Stereo introduce progresivamente un desfase de 3 grados en el wow y de 18 grados en la fundamental del flutter, con los componentes aleatorios compartidos. El interpolador de Lagrange usa seis muestras. Las dos líneas de retardo se dimensionan al crear el plugin, con 512 muestras por canal a 44,1 y 48 kHz y alineación de 64 bytes. No hay reservas en el procesado de audio.
+Both channels share rates and random components. Stereo gradually introduces phase offsets of 3 degrees for wow and 18 degrees for the flutter fundamental. Lagrange interpolation uses six samples. Both delay lines are allocated at instantiation with 512 samples per channel at 44.1 and 48 kHz and 64-byte alignment. No allocation occurs during audio processing.
 
-## Comprobaciones
+## Design and verification
 
-Dos compilaciones idénticas para ARM64. En QEMU se comprobó la igualdad exacta del impulso estéreo con Depth a cero y Mix a 0, 0,50 y 1 y con Depth a 1 y Mix a cero. También se verificó la vuelta a Depth cero durante la modulación. Con Mix a 1 y Depth a cero, el máximo del impulso pasó de la muestra 24 a la 0 y el error máximo para un seno de 1 kHz y amplitud 0,10 pasó de 0,211585 a cero a 48 kHz.
+Two Linux ARM64 builds were identical. In QEMU, stereo impulses matched exactly with Depth zero at Mix 0, 0.50 and 1 and with Depth 1 at Mix zero. Checks included returning to zero Depth during modulation. At 48 kHz with Mix 1 and Depth zero the impulse peak moved from sample 24 to 0. Maximum error for a 1 kHz sine at amplitude 0.10 fell from 0.211585 to zero.
 
-Con entrada mono de 1 kHz, velocidades por defecto y Depth de 0,20 a 0,55, se midieron los siguientes valores en el intervalo ensayado.
+Measurements used mono 1 kHz input, default rates and a Depth change from 0.20 to 0.55.
 
-| Frecuencia | Correlación L/R con Stereo | Desviación máxima estimada en cents | Nivel a 12 kHz con cúbica | Nivel a 12 kHz con seis puntos |
+| Sample rate | L/R correlation with Stereo | Estimated maximum deviation (cents) | 12 kHz level, cubic | 12 kHz level, six points |
 |---|---|---|---|---|
-| 44,1 kHz | 0,994 | 55,06 | −0,738 dB | −0,429 dB |
-| 48 kHz | 0,993 | 48,40 | −0,477 dB | −0,253 dB |
+| 44.1 kHz | 0.994 | 55.06 | −0.738 dB | −0.429 dB |
+| 48 kHz | 0.993 | 48.40 | −0.477 dB | −0.253 dB |
 
-La desviación se estimó entre cruces ascendentes por cero del canal izquierdo desde el cambio de Depth. La comparación de nivel a 12 kHz usa el mismo movimiento en las dos variantes y mide RMS relativo a la entrada. En [el registro de medidas](TT-20-Wobble-resultados.txt), v0 es el original, v1 R1 y v2 la variante cúbica. MOD test0 y test1 comparan Stereo apagado y encendido. test2 corresponde a 12 kHz.
+Deviation estimates used left rising zero crossings from the Depth change. The 12 kHz comparison used identical movement and RMS relative to input. In the [measurement log](TT-20-Wobble-resultados.txt) v0 is the original, v1 R1 and v2 cubic interpolation. MOD test0 and test1 compare Stereo off and on. test2 uses 12 kHz.
 
-Una copia instrumentada comprobó la alineación, el cambio de capacidad de 256 a 512 muestras, el fallo individual de las dos reservas, la liberación y el reintento. Falta evaluar el sonido y el consumo de CPU en la S2400.
+An instrumented build checked alignment, capacity change from 256 to 512 samples, each allocation failure, cleanup and retry. Sound and CPU use need S2400 checks.
 
-Código base [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
+Base revision [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
