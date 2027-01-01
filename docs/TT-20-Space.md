@@ -1,44 +1,44 @@
-# TT-20-Space · R1 para S2400
+# TT-20-Space · R1 for S2400
 
-Doce resonadores por canal mantienen su afinación. Focus filtra su suma y permite ajustar el timbre sin alterar cada vuelta de la realimentación.
+Twelve tuned resonators per channel feed a shared Focus filter. Adjust the return colour without filtering each feedback pass.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](TT-20-Space-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](TT-20-Space-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Carga una caja seca y deja varios segundos entre golpes. Empieza con Amount a 0,15, PreDly a 10 ms, FocLo a 200 Hz, FocHi a 8000 Hz, Stereo apagado y Flux a cero. Compara Decay a 1, 2 y 8 segundos. Con los ajustes largos, deja que se extinga la cola antes del siguiente golpe.
-2. Activa Stereo y sube Flux poco a poco. Escucha cómo se mueve la afinación de la cola y comprueba la suma mono. En material sostenido, algunas notas pueden reforzarse. Baja Amount si la resonancia domina la mezcla.
-3. Alterna PreDly entre 0 y 100 ms. Espera a que se estabilice el mando antes de disparar la caja. La primera reflexión incluye el recorrido del resonador más corto además del retardo previo.
-4. Ajusta FocLo y FocHi para colorear solo el retorno. Pon Amount a cero para comprobar el paso directo. Los ajustes antiguos con Decay alto pueden sonar mucho más largos.
+1. Play a dry snare with several seconds between hits. Start with Amount 0.15, PreDly 10 ms, FocLo 200 Hz, FocHi 8000 Hz, Stereo off and Flux zero. Compare Decay at 1, 2 and 8 seconds. Let long tails fade between hits.
+2. Enable Stereo and raise Flux gradually. Listen for pitch movement in the tail and check the mono sum. Sustained notes can build up. Lower Amount if resonance dominates.
+3. Alternate PreDly between 0 and 100 ms. Let it settle before each hit. The first reflection includes the shortest resonator path as well as pre-delay.
+4. Shape only the return with FocLo and FocHi. Zero Amount to check dry pass-through. Older high-Decay patches can sound much longer.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | Amount | Decay | PreDly | FocLo |
 | 2 | FocHi | Stereo | Flux | |
 
-Se conservan los siete controles, la URI y los gráficos de reverberación y filtros. Queda pendiente comprobar el panel físico.
+The seven controls, URI, reverb graph and filter graphs remain. The physical panel needs checking.
 
-## Modelo
+## Model
 
-Los doce resonadores cromáticos por canal mantienen sus frecuencias nominales entre 220 y 415,305 Hz. Cada tramo de N muestras atenúa por un factor de 10 elevado a −3N/(Fs × Decay). La parte fraccionaria utiliza un filtro paso todo con matriz ortogonal y atenuación de su estado por muestra. Flux mueve ese retardo sin saltar entre índices enteros. Una curva suave contiene la realimentación si su amplitud supera la unidad. La salida activa se limita a ±1.
+Twelve chromatic resonators per channel retain nominal frequencies of 220–415.305 Hz. Each N-sample section attenuates by `10^(-3N/(Fs × Decay))`. Fractional delay uses an all-pass filter with an orthogonal matrix and per-sample state attenuation. Flux moves this delay without integer index jumps. A soft curve contains feedback above unity. Active output is limited to ±1.
 
-Focus filtra una vez la suma de los resonadores. Antes se aplicaba en cada vuelta y la realimentación tenía un máximo de 0,985. En R1 el tiempo de caída depende principalmente de Decay. El timbre de las colas cambia. La opción de red ortogonal se probó a 48 kHz y 2 segundos. Dio una estimación de 1,998 s frente a 1,978 s con los peines independientes. Se eligieron estos últimos para conservar las resonancias individuales.
+Focus now filters the sum once. Previously it filtered every pass and feedback topped out at 0.985. Decay now mainly determines tail length and the colour changes. At 48 kHz and a 2 s setting, an orthogonal network gave an estimated 1.998 s versus 1.978 s for independent combs. The combs retained individual resonances.
 
-## Pruebas en QEMU
+## QEMU measurements
 
-Dos compilaciones idénticas para ARM64. Los valores de la tabla son estimaciones del tiempo de caída de 60 dB ante un impulso de amplitud 0,5 con Focus de 200 a 8000 Hz. Se comparó la energía del canal izquierdo entre 50 y 250 ms con la de 750 a 950 ms. La extrapolación depende de la ventana y de la banda.
+Two ARM64 builds were identical. Estimated 60 dB decay times use an impulse of amplitude 0.5 with Focus at 200–8000 Hz. Left energy at 50–250 ms was compared with 750–950 ms. Extrapolation depends on window and band.
 
-| Frecuencia | Stereo y Flux | Decay 1 s | Decay 2 s | Decay 8 s |
+| Sample rate | Stereo and Flux | Decay 1 s | Decay 2 s | Decay 8 s |
 |---|---|---|---|---|
-| 44,1 kHz | Apagados | 0,99 s | 1,97 s | 7,65 s |
-| 44,1 kHz | Activados con Flux a 1 | 1,00 s | 1,99 s | 7,81 s |
-| 48 kHz | Apagados | 0,99 s | 1,98 s | 7,81 s |
-| 48 kHz | Activados con Flux a 1 | 1,00 s | 2,00 s | 7,97 s |
+| 44.1 kHz | Off | 0.99 s | 1.97 s | 7.65 s |
+| 44.1 kHz | On with Flux at 1 | 1.00 s | 1.99 s | 7.81 s |
+| 48 kHz | Off | 0.99 s | 1.98 s | 7.81 s |
+| 48 kHz | On with Flux at 1 | 1.00 s | 2.00 s | 7.97 s |
 
-Con Decay a 8 s se procesaron nueve segundos completos. La energía de los últimos 200 ms quedó al menos 65 dB por debajo de la ventana inicial. También se verificaron los canales por separado con Decay a 0,05 s y el paso directo con Amount a cero. A 96 kHz, pasar PreDly de 0 a 100 ms añadió 9600 muestras en R1 y 8191 en el original.
+At 8 s Decay the run lasted nine seconds. Energy in the last 200 ms was at least 65 dB below the initial window. Checks covered individual channels at 0.05 s Decay and direct audio at zero Amount. At 96 kHz moving PreDly from 0 to 100 ms added 9600 samples in R1 and 8191 previously.
 
-En [el registro de medidas](TT-20-Space-resultados.txt), v0 es el original, v1 R1 y v2 la red ortogonal. Las columnas low y high separan la señal con un paso bajo de primer orden de coeficiente 0,10 y su residuo. Se comprobaron en una copia instrumentada la alineación a 64 bytes, el cambio de capacidad del retardo previo, la liberación y el reintento tras cada fallo de reserva. Queda pendiente comprobar la escucha y el consumo de CPU en la S2400.
+In the [measurement log](TT-20-Space-resultados.txt) v0 is the original, v1 R1 and v2 the orthogonal network. Columns low and high use a first-order low-pass with coefficient 0.10 and its residual. An instrumented copy checked 64-byte alignment, pre-delay capacity changes, cleanup and retry after each allocation failure. Sound and CPU use await S2400 checks.
 
-Código base [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
+Base revision [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
