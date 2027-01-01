@@ -1,53 +1,53 @@
-# TT-20-Digital · R1 para S2400
+# TT-20-Digital · R1 for S2400
 
-El reloj de muestreo conserva la fase al cambiar de tasa y el cuantizador ofrece dos niveles a un bit, cuatro a dos y ocho a tres.
+The sample clock preserves phase through rate changes. The quantiser gives two levels at one bit, four at two bits and eight at three bits.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](TT-20-Digital-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](TT-20-Digital-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Pon Flux y Smooth a cero, Mix a 1 y Cut activado. Abre Focus de 20 a 20000 Hz. Con RtBits a 1 prueba los valores de la tabla. Usa una señal sostenida y luego una percusión con una cola suave.
+1. Zero Flux and Smooth, set Mix to 1 and turn Cut on. Open Focus to 20–20000 Hz. With RtBits at 1 try the table settings on a sustained sound, then percussion with a quiet tail.
 
-| Amount | Resolución | Niveles del cuantizador |
+| Amount | Resolution | Quantiser levels |
 |---|---|---|
-| 0,70 | 8 bits | 256 |
-| 0,91 | 3 bits | 8 |
-| 0,96 | 2 bits | 4 |
-| 1,00 | 1 bit | 2 |
+| 0.70 | 8 bits | 256 |
+| 0.91 | 3 bits | 8 |
+| 0.96 | 2 bits | 4 |
+| 1.00 | 1 bit | 2 |
 
-2. Con RtBits a cero y Amount a 1 escucha cómo cambia la textura al subir Smooth de cero a uno. La captura se reduce a 4 kHz y conserva el aliasing del muestreador.
-3. Prueba FocLo a 1000 Hz y FocHi a 6000 Hz. Con Cut apagado se vuelve a sumar la parte exterior a la banda. Con Cut encendido se oye la banda procesada cuando Mix está a 1. Los filtros tienen pendiente gradual.
-4. Pon Amount o Mix a cero y compara con el plugin desactivado. Ambos mandos dan paso directo incluso con Cut activado. Si la diferencia de nivel es grande, baja Mix poco a poco antes de llegar al cero.
+2. With RtBits at zero and Amount at 1, raise Smooth from zero to one. Capture falls to 4 kHz and retains sampler aliasing.
+3. Set FocLo to 1000 Hz and FocHi to 6000 Hz. Cut off adds the out-of-band signal back. Cut on isolates the processed band at Mix 1. Filter slopes are gradual.
+4. Zero Amount or Mix and compare with bypass. Both pass dry audio even with Cut on. For large level changes, ease Mix down before reaching zero.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | Amount | RtBits | FocLo | FocHi |
 | 2 | Cut | Smooth | Mix | Flux |
 
-Se conservan los ocho controles y los gráficos de Focus. Falta comprobar la pantalla en la S2400.
+All eight controls and Focus graphs remain. The display needs S2400 verification.
 
-## Modelo
+## Model
 
-El reloj estéreo acumula frecuencia en doble precisión y mantiene la fase al cambiar los controles, igual que en Origen. RtBits reparte Amount entre la reducción temporal y la de resolución. El cuantizador usa intervalos simétricos con saturación en los extremos. A un bit, los dos códigos son −0,5 y +0,5. Después del cuantizador, un seguidor de pico por canal con relajación de 20 ms reduce la salida cuando la señal cae por debajo del primer nivel. Así, la salida de una señal débil puede tomar valores intermedios y el silencio se mantiene a cero. La ruta de reducción temporal pura omite la cuantización de amplitud.
+As in Origen, the stereo clock accumulates frequency in double precision and preserves phase as controls change. RtBits divides Amount between rate and resolution reduction. Quantisation uses symmetric intervals with saturation at the extremes. One-bit codes are −0.5 and +0.5. After quantisation, a per-channel peak follower with 20 ms release attenuates signals below the first level. Quiet signals can therefore take intermediate values and silence stays at zero. Pure rate reduction skips amplitude quantisation.
 
-Smooth pasa de señal sin filtrar a un filtro de reconstrucción de un polo con el punto de −3 dB a 1200 Hz al máximo para 44,1 y 48 kHz. Con procesamiento activo, se recorta la salida a ±1 si la suma excede ese margen. La ruta directa evita el limitador anterior.
+Smooth moves from unfiltered audio to a one-pole reconstruction filter reaching −3 dB at 1200 Hz at maximum for both 44.1 and 48 kHz. Active output clips at ±1. The direct path bypasses the old limiter.
 
-## Comprobaciones
+## Design and verification
 
-Dos compilaciones idénticas para ARM64. Se ejecutaron en QEMU a 44,1 y 48 kHz. Con Cut activado y Smooth a cero, una rampa bipolar dio 2, 4 y 8 niveles en R1 frente a 3, 5 y 9 en la referencia anterior. Un seno de pico 0,0001 que el original silenciaba produjo picos de hasta 0,000102 en R1. Se comprobó el silencio inicial y la igualdad muestra por muestra con Amount o Mix a cero.
+Two Linux ARM64 builds were identical. In QEMU at 44.1 and 48 kHz with Cut on and Smooth zero, a bipolar ramp produced 2, 4 and 8 levels versus 3, 5 and 9 previously. A sine peaking at 0.0001, previously muted, peaked up to 0.000102 in R1. Checks covered initial silence and sample equality at zero Amount or Mix.
 
-| Medición | 44,1 kHz | 48 kHz |
+| Measurement | 44.1 kHz | 48 kHz |
 |---|---|---|
-| Capturas en 100 ms a 4 kHz | 400 | 400 |
-| Cambio del grave al activar Cut | −21,96 dB | −21,17 dB |
-| Cambio del agudo al subir Smooth al máximo | −11,31 dB | −11,99 dB |
-| Residuo a 8 bits sin dither | −19,89 dBc | −19,91 dBc |
-| Residuo a 8 bits con dither triangular | −15,15 dBc | −14,85 dBc |
+| Captures in 100 ms at 4 kHz | 400 | 400 |
+| Bass change with Cut on | −21.96 dB | −21.17 dB |
+| Treble change at maximum Smooth | −11.31 dB | −11.99 dB |
+| 8-bit residual without dither | −19.89 dBc | −19.91 dBc |
+| 8-bit residual with triangular dither | −15.15 dBc | −14.85 dBc |
 
-Focus se ajustó entre 1 y 6 kHz, con tonos de Fs/512 y 50 × Fs/512. A 8 bits se midió la energía fuera de la fundamental de un seno de pico 0,03 a 13 × Fs/512. La medida incluye ruido y distorsión. Se eligió la variante sin dither por su menor residuo en esta prueba. La comparación no evalúa preferencias de escucha.
+Focus covered 1–6 kHz with tones at Fs/512 and 50 × Fs/512. The 8-bit check measured energy outside the fundamental of a sine peaking at 0.03 at 13 × Fs/512. This includes noise and distortion. Omitting dither gave less residual energy here. Listening preferences were outside the comparison.
 
-En [el registro de medidas](TT-20-Digital-resultados.txt), v0 es el anterior, v1 R1 y v2 la prueba de dither. Una copia instrumentada superó las pruebas de fallo de reserva, reintento y liberación. Falta evaluar escucha y consumo de CPU en la máquina real.
+In the [measurement log](TT-20-Digital-resultados.txt) v0 is the previous version, v1 R1 and v2 the dither experiment. An instrumented copy passed allocation failure, retry and cleanup. Sound and CPU use need hardware checks.
 
-Código base [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
+Base revision [TTplugs/TT-20](https://github.com/TTplugs/TT-20/tree/b517ad2d2bb951343ddc2657b799cd773f705618).
